@@ -1,32 +1,41 @@
-import React from "react";
 import styles from "./Header.module.css";
+import { useUser } from "../context/UserContext";
+import { Link } from "react-router-dom";
+import UserAvatar from "./UserAvatar";
 
 const Header = () => {
+  const { user } = useUser();
   return (
     <header className={styles.header}>
       {/* Logo */}
-      <a href="/" className={styles.logo}>
+      <Link to="/" className={styles.logo}>
         <span className={styles.logoIcon}>S</span>
         <span className={styles.logoText}>SkillsBridge</span>
-      </a>
+      </Link>
 
       {/* Navigation */}
       <nav className={styles.nav}>
-        <a href="/">Home</a>
-        <a href="/find-work">Find Work</a>
-        <a href="/find-talent">Find Talent</a>
-        <a href="/how-it-works">How it Works</a>
+        <Link to="/">Home</Link>
+        <Link to="/find-work">Find Work</Link>
+        <Link to="/find-talent">Find Talent</Link>
+        <Link to="/how-it-works">How it Works</Link>
       </nav>
 
       {/* Auth Buttons */}
       <div className={styles.actions}>
-        <a href="/login" className={styles.loginBtn}>
-          Log In
-        </a>
+        {user ? (
+          <UserAvatar />
+        ) : (
+          <>
+            <Link to="/login" className={styles.loginBtn}>
+              Log In
+            </Link>
 
-        <a href="/register" className={styles.signupBtn}>
-          Sign Up
-        </a>
+            <Link to="/register" className={styles.signupBtn}>
+              Sign Up
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

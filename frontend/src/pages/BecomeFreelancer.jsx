@@ -1,6 +1,7 @@
-import styles from "./BecomeFreelancer.module.css";
 import { useState } from "react";
+import styles from "./BecomeFreelancer.module.css";
 import { X } from "lucide-react";
+import api from "../api/api";
 
 const BecomeFreelancer = () => {
   const [data, setData] = useState({
@@ -17,9 +18,9 @@ const BecomeFreelancer = () => {
 
   function handleChange(event) {
     const { value, name } = event.target;
-    if (name === "profilePic" || name === "resume") {
+    if (name == "profilePic" || name == "resume") {
       const file = event.target.files[0];
-      setData({ ...data, [name]: file })
+      setData({ ...data, [name]: file });
       return;
     }
     setData({ ...data, [name]: value });
@@ -32,7 +33,7 @@ const BecomeFreelancer = () => {
   function handleRemoveSkill(index) {
     setData({
       ...data,
-      skills: data.skills.filter((_, curr) => curr !== index),
+      skills: data.skills.filter((_, curr) => curr != index),
     });
   }
 
@@ -43,7 +44,7 @@ const BecomeFreelancer = () => {
     setData({ ...data, projects: tempProjects });
   }
 
-  function handleAddProjec() {
+  function handleAddProject() {
     setData({
       ...data,
       projects: [...data.projects, { link: "", details: "" }],
@@ -52,14 +53,39 @@ const BecomeFreelancer = () => {
 
   function handleRemoveProject(index) {
     setData({
-     ...data, 
-     projects: data.projects.filter((_, curr) => curr != index), 
+      ...data,
+      projects: data.projects.filter((_, curr) => curr != index),
     });
   }
 
-function handleSubmit(e){
-  e.preventDefault();
-}
+  async function handleSubmit(e) {
+    e.preventDefault();
+    // console.log(data);
+    const formData = new FormData();
+    for (let key in data) {
+      if (key == "projects" || key == "skills") {
+        formData.append(key, JSON.stringify(data[key]));
+      } else {
+        formData.append(key, data[key]);
+      }
+    }
+    const response = await api.post("/freelancer/active", formData);
+    if (response.data.success) {
+      alert("Freelancer Profile Created!");
+      setData({
+        profilePic: null,
+        bio: "",
+        expertise: "",
+        experience: "",
+        hourlyRate: 0,
+        location: "",
+        skills: [],
+        projects: [{ link: "", details: "" }],
+        resume: null,
+      });
+    }
+    console.log(response);
+  }
 
   return (
     <div className={styles.page}>
@@ -101,8 +127,7 @@ function handleSubmit(e){
                 <div className={styles.profileUpload}>
                   <div className={styles.avatar}>
                     {data.profilePic ? (
-                      <img
-                        src={URL.createObjectURL(data.profilePic)} />
+                      <img src={URL.createObjectURL(data.profilePic)} />
                     ) : (
                       "+"
                     )}
@@ -148,10 +173,13 @@ function handleSubmit(e){
                   <div className={styles.field}>
                     <label>Primary Expertise *</label>
 
-                    <input type="text" placeholder="e.g. Web Development"
+                    <input
+                      type="text"
+                      placeholder="e.g. Web Development"
                       value={data.expertise}
                       name="expertise"
-                      onChange={handleChange} />
+                      onChange={handleChange}
+                    />
                   </div>
 
                   <div className={styles.field}>
@@ -162,7 +190,6 @@ function handleSubmit(e){
                       name="experience"
                       onChange={handleChange}
                     >
-
                       <option value="" disabled>
                         Select experience
                       </option>
@@ -213,14 +240,14 @@ function handleSubmit(e){
                     type="text"
                     placeholder="Enter your skills..."
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
+                      if (e.key == "Enter") {
                         handleAddSkill(e.target.value);
-                        e.target.value = '';
+                        e.target.value = "";
                       }
                     }}
                   />
 
-                  <small>Press Enter to add a skill</small>
+                  <small>Press Enter to add skill</small>
                 </div>
 
                 <div className={styles.skills}>
@@ -250,7 +277,6 @@ function handleSubmit(e){
                 </div>
 
                 <div className={styles.projectBox}>
-
                   {data.projects.map((project, index) => (
                     <div className={styles.projectDetailsContainer} key={index}>
                       <div className={styles.field}>
@@ -276,12 +302,11 @@ function handleSubmit(e){
                           onChange={(e) => handleProjectDetailsChange(index, e)}
                         />
 
-                        <button 
-                          type="button"
+                        <button
                           className={styles.removeProjectBtn}
                           onClick={() => handleRemoveProject(index)}
                         >
-                          Remove Project
+                          Remove project
                         </button>
                       </div>
                     </div>
@@ -290,7 +315,7 @@ function handleSubmit(e){
                   <button
                     type="button"
                     className={styles.addButton}
-                    onClick={handleAddProjec}
+                    onClick={handleAddProject}
                   >
                     + Add Another Project
                   </button>
@@ -320,7 +345,13 @@ function handleSubmit(e){
 
                   <span className={styles.browseButton}>Browse</span>
 
-                  <input type="file" accept=".pdf" hidden />
+                  <input
+                    type="file"
+                    accept=".pdf"
+                    hidden
+                    name="resume"
+                    onChange={handleChange}
+                  />
                 </label>
               </div>
 
@@ -330,9 +361,11 @@ function handleSubmit(e){
                   By continuing, you agree to SkillsBridge Terms & Conditions.
                 </p>
 
-                <button type="button" className={styles.submitButton}>
-                  Create Freelancer Profile →
-                </button>
+                <input
+                  type="submit"
+                  className={styles.submitButton}
+                  value={"Create Freelancer Profile →"}
+                />
               </div>
             </form>
           </div>
