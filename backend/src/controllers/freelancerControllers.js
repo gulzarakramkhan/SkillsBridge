@@ -2,18 +2,29 @@ import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
 
 async function activeFreelancer(req, res) {
-  const { bio, skills, hourlyRate, experience, projects } = req.body;
-  const { userId } = req.user
-  const { profilePic, resume } = req.files;
+  try{
+  const { bio, skills, hourlyRate, experience, projects,expertise, location } = req.body;
+  const { userId } = req.user;
+  const { profilePic, resume } = req.files || {}; //Safe Destructuring (if req.files undefined then no crashes)
+
+  // Check that profile pic is required or not
+  if (!profilePic || profilePic.length === 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Profile Picture is required",
+    });
+  }
   const newFreelancer = new freelancerModel({
     user: userId,
     bio,
-    skills,
+    expertise,
+    location,
+    skills: skills ? JSON.parse(skills) : [],
     hourlyRate,
     experience,
-    projects,
-    profilePic: profilePic.filename,
-    resume: resume.filename,
+    projects: projects ? JSON.parse(projects) : [],
+    profilePic: profilePic[0].filename,
+    resume: resume && resume.length > 0 ? resume[0].filename : null,
   });
 
   const newFreelancerData = await newFreelancer.save();
@@ -23,6 +34,13 @@ async function activeFreelancer(req, res) {
     message: "Freelancer Account Created Successfully",
     data: newFreelancerData,
   });
+} catch (error) {
+  console.error("Error in activeFreelancer:", error);
+  return res.status(500).json({
+    success: false,
+    message: error.message || "Internal Server Error",
+  });
+}
 }
 
 async function getFreelancerProfile(req, res) {
@@ -34,7 +52,7 @@ async function getFreelancerProfile(req, res) {
 }
 
 async function getAllFreelancers(req, res) {
-  const allFreelancers = await freelancerModel.find();
+  const allFreelancers = await freelancerModel.find().populate("user");
   return res.send({ success: true, message: "Success", data: allFreelancers });
 }
 
