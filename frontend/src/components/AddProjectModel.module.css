@@ -2,7 +2,7 @@
     height: 100%;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.3);
-    position: absolute;
+    position: fixed;
     top: 0px;
     left: 0px;
     display: flex;
@@ -41,12 +41,24 @@
     gap: 5px;
 }
 
+.rowSpan2 {
+    grid-column: 1/3;
+}
+
 .modelRow>label {
     font-size: 16px;
     font-weight: 500;
 }
 
-.modelRow>input {
+.modelRow>textarea {
+    height: 50px;
+    border-radius: 7px;
+    outline: none;
+    border: 1px solid black;
+    padding: 0px 5px;
+}
+
+.modelRow>input, .modelRow>select {
     height: 30px;
     border-radius: 7px;
     outline: none;

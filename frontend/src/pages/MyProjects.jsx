@@ -1,3 +1,5 @@
+import AddProjectModel from "../components/AddProjectModel";
+import { useState } from "react";
 import styles from "./MyProjects.module.css";
 
 const projects = [
@@ -117,8 +119,14 @@ const stats = [
 ];
 
 function MyProjects() {
+
+  const [isModelOpen, setIsModelOpen] = useState(false);
+
   return (
     <div className={styles.page}>
+      {isModelOpen && <AddProjectModel setIsModelOpen={setIsModelOpen} />}
+
+
       <div className={styles.container}>
 
         {/* Page Header */}
@@ -132,7 +140,10 @@ function MyProjects() {
             </p>
           </div>
 
-          <button className={styles.uploadBtn}>
+          <button
+            className={styles.uploadBtn}
+            onClick={() => setIsModelOpen(true)}
+          >
             <span>+</span> Upload New Project
           </button>
         </div>
@@ -202,14 +213,13 @@ function MyProjects() {
                     </div>
 
                     <span
-                      className={`${styles.status} ${
-                        styles[project.status.replace("-", "")]
-                      }`}
+                      className={`${styles.status} ${styles[project.status.replace("-", "")]
+                        }`}
                     >
                       {project.status === "in-progress"
                         ? "In Progress"
                         : project.status.charAt(0).toUpperCase() +
-                          project.status.slice(1)}
+                        project.status.slice(1)}
                     </span>
                   </div>
 
@@ -331,9 +341,8 @@ function MyProjects() {
 
                             <div className={styles.applicantFooter}>
                               <span
-                                className={`${styles.applicantStatus} ${
-                                  styles[applicant.status]
-                                }`}
+                                className={`${styles.applicantStatus} ${styles[applicant.status]
+                                  }`}
                               >
                                 {applicant.status === "accept"
                                   ? "Accepted"
