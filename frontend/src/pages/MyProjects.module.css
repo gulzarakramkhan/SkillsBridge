@@ -1,0 +1,658 @@
+.page {
+    min-height: 100vh;
+    background: #faf9fd;
+    font-family: Inter, sans-serif;
+    color: #171421;
+    padding: 35px 25px 60px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Header */
+
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #6028d7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.pageHeader h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin: 9px 0 7px;
+}
+
+.pageHeader p {
+    font-size: 13px;
+    color: #777382;
+    margin: 0;
+}
+
+.uploadBtn,
+.submitBtn {
+    background: #6028d7;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.uploadBtn:hover,
+.submitBtn:hover {
+    background: #4d1db8;
+    transform: translateY(-1px);
+}
+
+.uploadBtn span {
+    font-size: 19px;
+    margin-right: 7px;
+    vertical-align: -2px;
+}
+
+/* Stats */
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.statCard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #eeebf3;
+    border-radius: 12px;
+}
+
+.statIcon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.purple {
+    background: #f1ebff;
+    color: #6028d7;
+}
+
+.orange {
+    background: #fff4e8;
+    color: #e58a25;
+}
+
+.blue {
+    background: #eaf3ff;
+    color: #3982d7;
+}
+
+.green {
+    background: #e9f9f0;
+    color: #16a36a;
+}
+
+.statCard p {
+    font-size: 11px;
+    color: #777382;
+    margin: 0 0 5px;
+}
+
+.statCard h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+/* Projects Section */
+
+.projectsSection {
+    background: white;
+    border: 1px solid #eeebf3;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.sectionTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.sectionTop h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.sectionTop p {
+    font-size: 12px;
+    color: #96919f;
+    margin: 0;
+}
+
+.applicantSummary {
+    font-size: 12px;
+    color: #777382;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.applicantIcon {
+    color: #6028d7;
+    font-size: 18px;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #eeebf3;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+}
+
+.filters button {
+    border: none;
+    background: #faf9fd;
+    color: #777382;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filters button:hover {
+    color: #6028d7;
+}
+
+.filters button.activeFilter {
+    background: #f1ebff;
+    color: #6028d7;
+}
+
+/* Project Cards */
+
+.projectList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.projectCard {
+    border: 1px solid #eeebf3;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.projectCard:hover {
+    border-color: #ded2fa;
+}
+
+.projectHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.projectTitleArea {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.projectIcon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1ebff;
+    color: #6028d7;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.projectTitleArea h3 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.category {
+    color: #96919f;
+    font-size: 11px;
+}
+
+.status {
+    font-size: 10px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pending {
+    background: #fff4e8;
+    color: #d98621;
+}
+
+.inprogress {
+    background: #eaf3ff;
+    color: #3982d7;
+}
+
+.completed {
+    background: #e9f9f0;
+    color: #16a36a;
+}
+
+.reject {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+.accept {
+    background: #e9f9f0;
+    color: #16a36a;
+}
+
+.description {
+    font-size: 12px;
+    color: #777382;
+    line-height: 1.8;
+    margin: 19px 0;
+}
+
+/* Skills */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.skills span {
+    background: #f5f1ff;
+    color: #6028d7;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 6px;
+}
+
+/* Details */
+
+.projectDetails {
+    display: flex;
+    gap: 55px;
+    padding: 18px 0;
+    border-top: 1px solid #f0edf4;
+    border-bottom: 1px solid #f0edf4;
+}
+
+.projectDetails div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.projectDetails span {
+    color: #96919f;
+    font-size: 10px;
+}
+
+.projectDetails strong {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* Footer */
+
+.projectFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 17px;
+}
+
+.viewApplicantsBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: none;
+    color: #6028d7;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.viewApplicantsBtn span:last-child {
+    font-size: 17px;
+}
+
+.hiredText {
+    color: #16a36a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Applicants */
+
+.applicantsSection {
+    border-top: 1px solid #eeebf3;
+    margin-top: 18px;
+    padding-top: 22px;
+}
+
+.applicantsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.applicantsHeader h4 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.applicantsHeader span {
+    font-size: 11px;
+    color: #96919f;
+}
+
+.applicantList {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.applicantCard {
+    border: 1px solid #eeebf3;
+    border-radius: 10px;
+    padding: 17px;
+}
+
+.applicantTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.applicantProfile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.applicantProfile img {
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.applicantProfile h4 {
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+.applicantProfile p {
+    font-size: 11px;
+    color: #6028d7;
+    margin: 0 0 5px;
+}
+
+.applicantProfile small {
+    font-size: 10px;
+    color: #96919f;
+}
+
+.bidInfo {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bidInfo span {
+    color: #96919f;
+    font-size: 10px;
+}
+
+.bidInfo strong {
+    color: #171421;
+    font-size: 17px;
+}
+
+.bidInfo small {
+    font-size: 10px;
+    color: #777382;
+}
+
+/* Proposal */
+
+.proposalText {
+    background: #faf9fd;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 17px;
+}
+
+.proposalText span {
+    font-size: 9px;
+    color: #96919f;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.proposalText p {
+    font-size: 11px;
+    color: #777382;
+    line-height: 1.8;
+    margin: 7px 0 0;
+}
+
+/* Applicant Footer */
+
+.applicantFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.applicantStatus {
+    font-size: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.acceptBtn {
+    background: #6028d7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acceptBtn:hover {
+    background: #4d1db8;
+}
+
+.acceptedLabel {
+    font-size: 11px;
+    color: #16a36a;
+    font-weight: 700;
+}
+
+/* Empty States */
+
+.emptyApplicants,
+.emptyProjects {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.emptyApplicants>div,
+.emptyProjects>div {
+    font-size: 30px;
+    color: #6028d7;
+    margin-bottom: 12px;
+}
+
+.emptyApplicants h4,
+.emptyProjects h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.emptyApplicants p,
+.emptyProjects p {
+    font-size: 11px;
+    color: #96919f;
+    margin: 0;
+}
+
+.emptyProjects button {
+    margin-top: 18px;
+    padding: 10px 15px;
+    border: none;
+    background: #6028d7;
+    color: white;
+    border-radius: 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 25px 15px 40px;
+    }
+
+    .pageHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pageHeader h1 {
+        font-size: 26px;
+    }
+
+    .statsGrid {
+        gap: 10px;
+    }
+
+    .statCard {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .statIcon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .statCard h2 {
+        font-size: 20px;
+    }
+
+    .projectsSection {
+        padding: 16px;
+    }
+
+    .sectionTop {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .projectCard {
+        padding: 16px;
+    }
+
+    .projectDetails {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .projectHeader {
+        flex-direction: column;
+    }
+
+    .applicantTop {
+        flex-direction: column;
+    }
+
+    .bidInfo {
+        text-align: left;
+        align-items: flex-start;
+        margin-top: 10px;
+    }
+
+    .formRow {
+        flex-direction: column;
+    }
+
+    .modal {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .applicantFooter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .projectDetails {
+        gap: 15px;
+    }
+}

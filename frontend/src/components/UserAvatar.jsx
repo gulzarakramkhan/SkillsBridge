@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./UserAvatar.module.css";
-import {useUser} from "../context/UserContext"
-import { Link, useNavigate } from "react-router-dom"
+import { useUser } from "../context/UserContext";
+import { Link, useNavigate } from "react-router-dom";
 function UserAvatar() {
   const { user, logout } = useUser();
   const [isShowModel, setIsShowModel] = useState(false);
@@ -37,23 +37,23 @@ function UserAvatar() {
             <h3>Welcome user1</h3>
             <ul>
               {user?.role == "client" ? (
-                  <li>
-                    <Link> My Projects </Link>
-                  </li>
-                ) : (
-                  <li>
-                    <Link>My Application</Link>
-                  </li>
-                )}
+                <li>
+                  <Link>My Projects</Link>
+                </li>
+              ) : (
+                <li>
+                  <Link>My Applications</Link>
+                </li>
+              )}
 
-                <button
-                 onClick={() => {
+              <button
+                onClick={() => {
                   logout();
                   navigate("/login");
-                 }}
-                 >
-                  Logout
-                  </button>
+                }}
+              >
+                Logout
+              </button>
             </ul>
           </div>
         )}

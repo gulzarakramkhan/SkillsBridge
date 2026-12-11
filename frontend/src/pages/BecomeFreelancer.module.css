@@ -166,8 +166,8 @@
 }
 
 .avatar>img {
-    max-height: 90%;
-    max-width: 90%;
+    height: 90%;
+    width: 90%;
     object-fit: cover;
     border-radius: 50%;
 }
@@ -263,14 +263,14 @@
     color: #6025d5;
     padding: 7px 11px;
     border-radius: 7px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 }
 
-.crossIcon{
+.crossIcon {
     height: 15px;
     color: red;
     cursor: pointer;
@@ -302,7 +302,7 @@
     cursor: pointer;
 }
 
-.removeProjectBtn{
+.removeProjectBtn {
     background-color: red;
     height: 30px;
     margin-top: 10px;
@@ -313,7 +313,7 @@
     border-radius: 10px;
 }
 
-.projectDetailsContainer{
+.projectDetailsContainer {
     border-bottom: 2px solid #4E1AB9;
     margin-bottom: 10px;
 }

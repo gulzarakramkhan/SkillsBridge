@@ -38,7 +38,7 @@
   color: #6028d7;
 }
 
-.hero > p {
+.hero>p {
   color: #777381;
   font-size: 14px;
   margin: 0 auto;
@@ -60,7 +60,7 @@
   background: #ffffff;
 }
 
-.searchBox > svg {
+.searchBox>svg {
   color: #898592;
   flex-shrink: 0;
 }
@@ -218,14 +218,14 @@
 .avatar {
   width: 52px;
   height: 52px;
-  border-radius: 9px;
+  border-radius: 50%;
   background: #f0eafd;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.avatar>img{
+.avatar>img {
   height: 90%;
   border-radius: 50%;
   object-fit: cover;

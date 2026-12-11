@@ -49,7 +49,7 @@ function UserContextProvider({ children }) {
     }
   }
 
-  async function logout(){
+  async function logout() {
     try {
       const response = await api.post("/auth/logout");
       console.log(response.data);

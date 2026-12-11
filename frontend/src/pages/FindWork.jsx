@@ -3,6 +3,7 @@ import styles from "./FindWork.module.css";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 import api from "../api/api";
 import { useEffect, useState } from "react";
+import AddProjectModel from "../components/AddProjectModel";
 
 const projects = [
   {
@@ -101,12 +102,15 @@ const FindWork = () => {
   }, []);
 
   function formatPostedDate(createdDate) {
-    // Login to format date
+    // Logic to format date
     return createdDate;
   }
 
   return (
     <div className={styles.page}>
+      
+      <AddProjectModel />
+
       <main className={styles.container}>
         {/* Page Heading */}
         <section className={styles.heading}>
@@ -147,14 +151,10 @@ const FindWork = () => {
         <section className={styles.projectsHeader}>
           <div>
             <h2>Available Projects</h2>
-            <span>Showing 6 projects</span>
+            <span>Showing {projectsData.length} projects</span>
           </div>
 
-          <select defaultValue="latest">
-            <option value="latest">Latest First</option>
-            <option value="budget">Highest Budget</option>
-            <option value="proposals">Fewest Proposals</option>
-          </select>
+          <button className={styles.addProject}>Add Project</button>
         </section>
 
         {/* Project List */}

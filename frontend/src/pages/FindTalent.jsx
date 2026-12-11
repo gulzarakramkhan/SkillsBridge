@@ -90,7 +90,7 @@ function FindTalent() {
     setLoading(false);
   }
 
-  function getProfileImageUrl(profilePicUrl){
+  function getProfileImageUrl(profilePicUrl) {
     const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${profilePicUrl}`;
     return IMAGE_URL;
   }
@@ -164,8 +164,8 @@ function FindTalent() {
                   <div className={styles.profileTop}>
                     <div className={styles.avatar}>
                       <img
-                       src={getProfileImageUrl(freelancer.profilePic)}
-                       alt={freelancer.user?.name + " 's profile image"} 
+                        src={getProfileImageUrl(freelancer.profilePic)}
+                        alt={freelancer.user?.name + " 's profile image"}
                       />
                     </div>
 
@@ -203,15 +203,15 @@ function FindTalent() {
                   <div className={styles.cardFooter}>
                     <div className={styles.stats}>
                       <span>
-                       <BriefcaseBusiness size = {15} />
-                       {freelancer.projects?.length} projects
+                        <BriefcaseBusiness size={15} />
+                        {freelancer.projects?.length} projects
                       </span>
 
                       <span>
-                       <BriefcaseBusiness size = {15} />
-                       Experience: {freelancer.experience}
+                        <BriefcaseBusiness size={15} />
+                        Experience: {freelancer.experience}
                       </span>
-
+                      
                     </div>
 
                     <div className={styles.actions}>

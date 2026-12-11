@@ -22,7 +22,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-app.use("/uploads", express.static("uploads")); // Serving the uploads folder at  /path
+app.use("/uploads", express.static("uploads")); // Serving the uploads folder at /uploads path
 
 app.get("/health", (req, res) => {
   res.send({ success: true, message: "Server is Running Perfectly!" });
