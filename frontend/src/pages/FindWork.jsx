@@ -3,7 +3,7 @@ import styles from "./FindWork.module.css";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 import api from "../api/api";
 import { useEffect, useState } from "react";
-import AddProjectModel from "../components/AddProjectModel";
+// import AddProjectModel from "../components/AddProjectModel";
 
 const projects = [
   {
@@ -109,7 +109,7 @@ const FindWork = () => {
   return (
     <div className={styles.page}>
       
-      <AddProjectModel />
+      {/* <AddProjectModel /> */}
 
       <main className={styles.container}>
         {/* Page Heading */}

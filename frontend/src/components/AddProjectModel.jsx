@@ -19,6 +19,7 @@ function AddProjectModel({ setIsModelOpen }) {
     category: "",
     requiredSkills: [],
     deadline: "",
+    requiredSkillsCurrent: "",
   });
 
   function handleChange(e) {
@@ -26,10 +27,13 @@ function AddProjectModel({ setIsModelOpen }) {
     setProject({...project, [name]: value });
   }
 
-  function handleAddSkill(skill) {
+  function handleAddSkill() {
+    const skill = project.requiredSkillsCurrent;
+    if (!skill) return;
     setProject({
       ...project,
       requiredSkills: [...project.requiredSkills, skill],
+      requiredSkillsCurrent: "",
     });
   }
 
@@ -55,6 +59,16 @@ async function handleSubmit(e) {
   console.log(err);
   alert("Some Error Occured");
 }
+}
+
+function handleKeyPress(e) {
+  if (e.key == "Enter") {
+    e.preventDefault();
+
+    if (e.target.name == "requiredSkillsCurrent") {
+      handleAddSkill();
+    }
+  }
 }
 
   return (
@@ -83,6 +97,7 @@ async function handleSubmit(e) {
              name="title"
              value={project.title}
              onChange={handleChange}
+             onKeyDown={handleKeyPress}
              />
           </div>
 
@@ -94,6 +109,7 @@ async function handleSubmit(e) {
              id="description"
              value={project.description}
              onChange={handleChange}
+             onKeyDown={handleKeyPress}
              ></textarea>
           </div>
 
@@ -106,6 +122,7 @@ async function handleSubmit(e) {
              name="budget"
              value={project.budget}
              onChange={handleChange}
+             onKeyDown={handleKeyPress}
              />
           </div>
 
@@ -116,6 +133,7 @@ async function handleSubmit(e) {
              id="category"
              value={project.category}
              onChange={handleChange}
+             onKeyDown={handleKeyPress}
              >
               <option value="" hidden>
                 Select Category
@@ -128,7 +146,28 @@ async function handleSubmit(e) {
 
           <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
             <label htmlFor="requiredSkills">Required Skills</label>
-            <input type="text" id="requiredSkills" />
+            <input
+             type="text" 
+             id="requiredSkills"
+             name="requiredSkillsCurrent" 
+             onKeyDown={handleKeyPress}
+              onChange={handleChange}
+              value={project.requiredSkillsCurrent}
+              placeholder="Press Enter to add skill..."
+            />
+
+            {/* Show required Skills */}
+            <div className={styles.requiredSkillsContainer}>
+              {project.requiredSkills.map((skill,index) => (
+                <div key={index}>
+                  <span >{skill}</span>
+                  <X
+                   className={styles.removeSkill} 
+                   onClick={() => removedSkill(index)}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
@@ -139,6 +178,7 @@ async function handleSubmit(e) {
              name="deadline"
              value={project.deadline}
              onChange={handleChange}
+             onKeyDown={handleKeyPress}
              />
           </div>
         </div>
