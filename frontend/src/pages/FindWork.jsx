@@ -3,7 +3,7 @@ import styles from "./FindWork.module.css";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 import api from "../api/api";
 import { useEffect, useState } from "react";
-// import AddProjectModel from "../components/AddProjectModel";
+import { useNavigate } from "react-router-dom";
 
 const projects = [
   {
@@ -87,6 +87,7 @@ const categories = [
 const FindWork = () => {
   const [projectsData, setProjectsData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   async function getProjects() {
     setLoading(true);
@@ -106,11 +107,12 @@ const FindWork = () => {
     return createdDate;
   }
 
+  function handleViewDetails(projectId) {
+    navigate(`/project/${projectId}`);
+  }
+
   return (
     <div className={styles.page}>
-      
-      {/* <AddProjectModel /> */}
-
       <main className={styles.container}>
         {/* Page Heading */}
         <section className={styles.heading}>
@@ -205,7 +207,11 @@ const FindWork = () => {
                   <small>Fixed Price</small>
                 </div>
 
-                <button type="button" className={styles.viewBtn}>
+                <button
+                  type="button"
+                  className={styles.viewBtn}
+                  onClick={() => handleViewDetails(project._id)}
+                >
                   View Details
                   <ArrowUpRight size={15} />
                 </button>
