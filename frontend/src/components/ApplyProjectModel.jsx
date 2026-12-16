@@ -1,13 +1,42 @@
 import { X } from "lucide-react";
 import styles from "./ApplyProjectModel.module.css";
-function ApplyProjectModel({ setIsModelOpen }) {
+import { useState } from "react";
+import api from "../api/api";
+
+function ApplyProjectModel({ projectId, setIsModelOpen }) {
+  const [applyProjectData, setApplyProjectData] = useState({
+    bidAmount: "",
+    completeDays: "",
+    proposalText: "",
+  });
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setApplyProjectData({ ...applyProjectData, [name]: value });
+  }
+
+  async function handleSubmit(e) {
+    try {
+      e.preventDefault();
+      const response = await api.post("/projects/apply", {
+        projectId,
+        ...applyProjectData,
+      });
+      if (response.data?.success) {
+        alert("Project Applied Succssfully");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
   function handleModelClose() {
     setIsModelOpen(false);
   }
 
   return (
     <div className={styles.overlay}>
-      <form action="">
+      <form action="" onSubmit={handleSubmit}>
         <div className={styles.formHeader}>
           <h1>Apply For Project</h1>
           <X onClick={handleModelClose} className={styles.crossButton} />
@@ -20,6 +49,8 @@ function ApplyProjectModel({ setIsModelOpen }) {
               type="number"
               id="bidAmount"
               name="bidAmount"
+              value={applyProjectData.bidAmount}
+              onChange={handleChange}
               placeholder="E.g. 50000"
             />
           </div>
@@ -30,6 +61,8 @@ function ApplyProjectModel({ setIsModelOpen }) {
               type="number"
               id="completeDays"
               name="completeDays"
+              value={applyProjectData.completeDays}
+              onChange={handleChange}
               placeholder="E.g. 5"
             />
           </div>
@@ -38,6 +71,8 @@ function ApplyProjectModel({ setIsModelOpen }) {
             <label htmlFor="proposalText">Proposal Text</label>
             <textarea
               name="proposalText"
+              value={applyProjectData.proposalText}
+              onChange={handleChange}
               id="proposalText"
               placeholder="Enter why you are most suitable for this project..."
             ></textarea>

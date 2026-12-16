@@ -8,7 +8,10 @@ import {
   getClientProjects,
   getAllProjects,
   getProjectDetails,
+  applyProject,
 } from "../controllers/projectControllers.js";
+import roleCheckMiddleware from "../middlewares/roleCheckMiddleware.js";
+
 const router = express.Router();
 
 // Create project
@@ -29,6 +32,16 @@ router.get(
 
 // Get all projects
 router.get("/", asyncHandler(getAllProjects));
+
+// Get Single project
 router.get("/:projectId", asyncHandler(getProjectDetails));
+
+// Apply on a project
+router.post(
+  "/apply",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("freelancer")),
+  asyncHandler(applyProject),
+);
 
 export default router;

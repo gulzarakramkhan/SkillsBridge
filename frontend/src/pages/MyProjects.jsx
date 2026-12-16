@@ -1,6 +1,6 @@
 import styles from "./MyProjects.module.css";
 import AddProjectModel from "../components/AddProjectModel";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import api from "../api/api";
 const projects = [
   {
@@ -120,7 +120,7 @@ const stats = [
 
 function MyProjects() {
   const [isModelOpen, setIsModelOpen] = useState(false);
-  const [projects,setProjects] = useState([]);
+  const [projects, setProjects] = useState([]);
 
   async function getProjectsData() {
     try {
@@ -138,13 +138,36 @@ function MyProjects() {
     getProjectsData();
   }, []);
 
+  function getProfileUrl(url) {
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
+    return IMAGE_URL;
+  }
+
+  async function handleAcceptProposal(projectId, freelancerId) {
+    try {
+      const response = await api.post("/projects/accept", {
+        projectId,
+        freelancerId,
+      });
+      if (response.data?.success) {
+        alert("Project Accepted Successfully");
+      }
+    } catch (err) {
+      console.log(err);
+      alert("Error Accepting Proposal");
+    }
+  }
+
   return (
     <div className={styles.page}>
-      {isModelOpen && <AddProjectModel setIsModelOpen={setIsModelOpen} />}
-
+      {isModelOpen && (
+        <AddProjectModel
+          isModelOpen={isModelOpen}
+          setIsModelOpen={setIsModelOpen}
+        />
+      )}
 
       <div className={styles.container}>
-
         {/* Page Header */}
         <div className={styles.pageHeader}>
           <div>
@@ -168,9 +191,7 @@ function MyProjects() {
         <div className={styles.statsGrid}>
           {stats.map((stat) => (
             <div className={styles.statCard} key={stat.label}>
-              <div
-                className={`${styles.statIcon} ${styles[stat.color]}`}
-              >
+              <div className={`${styles.statIcon} ${styles[stat.color]}`}>
                 {stat.icon}
               </div>
 
@@ -184,7 +205,6 @@ function MyProjects() {
 
         {/* Projects Section */}
         <div className={styles.projectsSection}>
-
           <div className={styles.sectionTop}>
             <div>
               <h2>Your Projects</h2>
@@ -192,8 +212,7 @@ function MyProjects() {
             </div>
 
             <div className={styles.applicantSummary}>
-              <span className={styles.applicantIcon}>♙</span>
-              3 Total Applicants
+              <span className={styles.applicantIcon}>♙</span>3 Total Applicants
             </div>
           </div>
 
@@ -209,12 +228,11 @@ function MyProjects() {
           <div className={styles.projectList}>
             {projects.map((project) => {
               const acceptedApplicant = project.applicants.find(
-                (applicant) => applicant.status === "accept"
+                (applicant) => applicant.status === "accept",
               );
 
               return (
                 <div className={styles.projectCard} key={project._id}>
-
                   {/* Project Header */}
                   <div className={styles.projectHeader}>
                     <div className={styles.projectTitleArea}>
@@ -229,20 +247,19 @@ function MyProjects() {
                     </div>
 
                     <span
-                      className={`${styles.status} ${styles[project.status.replace("-", "")]
-                        }`}
+                      className={`${styles.status} ${
+                        styles[project.status.replace("-", "")]
+                      }`}
                     >
                       {project.status === "in-progress"
                         ? "In Progress"
                         : project.status.charAt(0).toUpperCase() +
-                        project.status.slice(1)}
+                          project.status.slice(1)}
                     </span>
                   </div>
 
                   {/* Description */}
-                  <p className={styles.description}>
-                    {project.description}
-                  </p>
+                  <p className={styles.description}>{project.description}</p>
 
                   {/* Skills */}
                   <div className={styles.skills}>
@@ -255,9 +272,7 @@ function MyProjects() {
                   <div className={styles.projectDetails}>
                     <div>
                       <span>Budget</span>
-                      <strong>
-                        ₹{project.budget.toLocaleString("en-IN")}
-                      </strong>
+                      <strong>₹{project.budget.toLocaleString("en-IN")}</strong>
                     </div>
 
                     <div>
@@ -267,9 +282,7 @@ function MyProjects() {
 
                     <div>
                       <span>Proposals</span>
-                      <strong>
-                        {project.applicants.length} Applicants
-                      </strong>
+                      <strong>{project.applicants.length} Applicants</strong>
                     </div>
                   </div>
 
@@ -292,9 +305,7 @@ function MyProjects() {
                   <div className={styles.applicantsSection}>
                     <div className={styles.applicantsHeader}>
                       <h4>Project Applicants</h4>
-                      <span>
-                        {project.applicants.length} Applications
-                      </span>
+                      <span>{project.applicants.length} Applications</span>
                     </div>
 
                     {project.applicants.length === 0 ? (
@@ -302,8 +313,8 @@ function MyProjects() {
                         <div>♙</div>
                         <h4>No applicants yet</h4>
                         <p>
-                          Freelancers who apply for this project
-                          will appear here.
+                          Freelancers who apply for this project will appear
+                          here.
                         </p>
                       </div>
                     ) : (
@@ -316,18 +327,16 @@ function MyProjects() {
                             <div className={styles.applicantTop}>
                               <div className={styles.applicantProfile}>
                                 <img
-                                  src={applicant.freelancer.profilePic}
+                                  src={getProfileUrl(
+                                    applicant.freelancer.profilePic,
+                                  )}
                                   alt={applicant.freelancer.name}
                                 />
 
                                 <div>
-                                  <h4>
-                                    {applicant.freelancer.name}
-                                  </h4>
+                                  <h4>{applicant.freelancer.name}</h4>
 
-                                  <p>
-                                    {applicant.freelancer.expertise}
-                                  </p>
+                                  <p>{applicant.freelancer.expertise}</p>
 
                                   <small>
                                     {applicant.freelancer.experience}
@@ -340,13 +349,9 @@ function MyProjects() {
                               <div className={styles.bidInfo}>
                                 <span>Proposed Budget</span>
                                 <strong>
-                                  ₹{applicant.bidAmount.toLocaleString(
-                                    "en-IN"
-                                  )}
+                                  ₹{applicant.bidAmount.toLocaleString("en-IN")}
                                 </strong>
-                                <small>
-                                  {applicant.completeDays} Days
-                                </small>
+                                <small>{applicant.completeDays} Days</small>
                               </div>
                             </div>
 
@@ -357,8 +362,9 @@ function MyProjects() {
 
                             <div className={styles.applicantFooter}>
                               <span
-                                className={`${styles.applicantStatus} ${styles[applicant.status]
-                                  }`}
+                                className={`${styles.applicantStatus} ${
+                                  styles[applicant.status]
+                                }`}
                               >
                                 {applicant.status === "accept"
                                   ? "Accepted"
@@ -366,7 +372,15 @@ function MyProjects() {
                               </span>
 
                               {applicant.status === "pending" && (
-                                <button className={styles.acceptBtn}>
+                                <button
+                                  className={styles.acceptBtn}
+                                  onClick={() =>
+                                    handleAcceptProposal(
+                                      project._id,
+                                      applicant._id,
+                                    )
+                                  }
+                                >
                                   ✓ Accept Applicant
                                 </button>
                               )}
@@ -382,7 +396,6 @@ function MyProjects() {
                       </div>
                     )}
                   </div>
-
                 </div>
               );
             })}
