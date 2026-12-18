@@ -1,30 +1,23 @@
 import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
+import proposalModel from "../models/Proposals.js";
 
 async function activeFreelancer(req, res) {
-  try{
-  const { bio, skills, hourlyRate, experience, projects,expertise, location } = req.body;
+  const { bio, skills, hourlyRate, experience, projects, location, expertise } =
+    req.body;
   const { userId } = req.user;
-  const { profilePic, resume } = req.files || {}; //Safe Destructuring (if req.files undefined then no crashes)
-
-  // Check that profile pic is required or not
-  if (!profilePic || profilePic.length === 0) {
-    return res.status(400).json({
-      success: false,
-      message: "Profile Picture is required",
-    });
-  }
+  const { profilePic, resume } = req.files;
   const newFreelancer = new freelancerModel({
     user: userId,
     bio,
-    expertise,
-    location,
-    skills: skills ? JSON.parse(skills) : [],
+    skills: JSON.parse(skills),
     hourlyRate,
     experience,
-    projects: projects ? JSON.parse(projects) : [],
+    projects: JSON.parse(projects),
     profilePic: profilePic[0].filename,
-    resume: resume && resume.length > 0 ? resume[0].filename : null,
+    resume: resume[0].filename,
+    location,
+    expertise,
   });
 
   const newFreelancerData = await newFreelancer.save();
@@ -34,13 +27,6 @@ async function activeFreelancer(req, res) {
     message: "Freelancer Account Created Successfully",
     data: newFreelancerData,
   });
-} catch (error) {
-  console.error("Error in activeFreelancer:", error);
-  return res.status(500).json({
-    success: false,
-    message: error.message || "Internal Server Error",
-  });
-}
 }
 
 async function getFreelancerProfile(req, res) {
@@ -56,4 +42,21 @@ async function getAllFreelancers(req, res) {
   return res.send({ success: true, message: "Success", data: allFreelancers });
 }
 
-export { activeFreelancer, getFreelancerProfile, getAllFreelancers };
+async function getMyApplication(req, res) {
+  const freelancerId = req.user.freelancer._id;
+  const allApplications = await proposalModel
+    .find({ freelancer: freelancerId })
+    .populate({
+      path: "project",
+      populate: { path: "client" },
+    });
+
+  return res.send({ success: true, message: "Success", data: allApplications });
+}
+
+export {
+  activeFreelancer,
+  getFreelancerProfile,
+  getAllFreelancers,
+  getMyApplication,
+};

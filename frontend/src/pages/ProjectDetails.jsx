@@ -46,7 +46,7 @@ const ProjectDetails = () => {
   const { projectId } = useParams();
   const [project, setProject] = useState({ requiredSkills: [], client: {} });
   const category = project.category;
-  const [isModelOpen, setIsModelOpen] = useState(true);
+  const [isModelOpen, setIsModelOpen] = useState(false);
 
   async function getProjectData() {
     try {
