@@ -143,10 +143,10 @@ function MyProjects() {
     return IMAGE_URL;
   }
 
-  async function handleAcceptProposal(projectId, freelancerId) {
+  async function handleAcceptProposal(proposalId, freelancerId) {
     try {
       const response = await api.post("/projects/accept", {
-        projectId,
+        proposalId,
         freelancerId,
       });
       if (response.data?.success) {
@@ -155,6 +155,16 @@ function MyProjects() {
     } catch (err) {
       console.log(err);
       alert("Error Accepting Proposal");
+    }
+  }
+
+  async function handleMarkProjectComplete(projectId) {
+    try {
+      const response = await api.post("/projects/mark-complete", { projectId });
+      console.log(response);
+    } catch (err) {
+      console.log(err);
+      alert("Some Error Occured");
     }
   }
 
@@ -295,9 +305,18 @@ function MyProjects() {
                     </button>
 
                     {acceptedApplicant && (
-                      <span className={styles.hiredText}>
-                        ✓ Freelancer Hired
-                      </span>
+                      <div className={styles.acceptedApplicantContainer}>
+                        <span className={styles.hiredText}>
+                          ✓ Freelancer Hired
+                        </span>
+
+                        <button
+                          className={styles.markCompleteButton}
+                          onClick={() => handleMarkProjectComplete(project._id)}
+                        >
+                          Mark Completed
+                        </button>
+                      </div>
                     )}
                   </div>
 
@@ -376,8 +395,8 @@ function MyProjects() {
                                   className={styles.acceptBtn}
                                   onClick={() =>
                                     handleAcceptProposal(
-                                      project._id,
                                       applicant._id,
+                                      applicant.freelancer._id,
                                     )
                                   }
                                 >

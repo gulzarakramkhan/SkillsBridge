@@ -9,6 +9,8 @@ import {
   getAllProjects,
   getProjectDetails,
   applyProject,
+  acceptProposal,
+  markProjectComplete,
 } from "../controllers/projectControllers.js";
 import roleCheckMiddleware from "../middlewares/roleCheckMiddleware.js";
 
@@ -42,6 +44,21 @@ router.post(
   asyncHandler(authMiddleware),
   asyncHandler(roleCheckMiddleware("freelancer")),
   asyncHandler(applyProject),
+);
+
+// Accepting the project by client
+router.post(
+  "/accept",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("client")),
+  asyncHandler(acceptProposal),
+);
+
+router.post(
+  "/mark-complete",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("client")),
+  asyncHandler(markProjectComplete),
 );
 
 export default router;

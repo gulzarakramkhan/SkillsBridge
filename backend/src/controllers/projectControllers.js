@@ -1,5 +1,6 @@
 import projectModel from "../models/Projects.js";
 import proposalModel from "../models/Proposals.js";
+import contractModel from "../models/Contract.js";
 
 async function createProject(req, res) {
   const { title, description, budget, requiredSkills, deadline, category } =
@@ -71,7 +72,7 @@ async function getClientProjects(req, res) {
 }
 
 async function getAllProjects(req, res) {
-  const allProjects = await projectModel.find();
+  const allProjects = await projectModel.find({ status: "pending" });
   return res.send({
     success: true,
     message: "Success",
@@ -105,6 +106,57 @@ async function applyProject(req, res) {
     data: newProposal,
   });
 }
+
+async function acceptProposal(req, res) {
+  const { proposalId, freelancerId } = req.body;
+  const { userId } = req.user; // clientId
+  // Getting the proposal data
+  const proposalData = await proposalModel.findById(proposalId);
+  const projectId = proposalData.project;
+
+  // Updating the status of project to in-progress
+  await projectModel.findByIdAndUpdate(projectId, { status: "in-progress" });
+
+  // Creating the new contract
+  const newContract = new contractModel({
+    freelancer: freelancerId,
+    client: userId,
+    proposal: proposalId,
+    status: "active",
+    aggredAmount: proposalData.bidAmount,
+  });
+
+  const newContractData = await newContract.save();
+  proposalData.status = "accept";
+  await proposalData.save();
+
+  return res.send({
+    success: true,
+    message: "Contract Created Successfully",
+    data: newContractData,
+  });
+}
+
+async function markProjectComplete(req, res) {
+  const { projectId } = req.body;
+  const projectData = await projectModel.findById(projectId);
+  const proposalData = await proposalModel.findOne({
+    project: projectId,
+    status: "accept",
+  });
+  const proposalId = proposalData._id;
+  const contractData = await contractModel.findOne({ proposal: proposalId });
+  contractData.status = "completed";
+  projectData.status = "completed";
+  await projectData.save();
+  await contractData.save();
+
+  return res.send({
+    success: true,
+    message: "Project Marked as Completed Succssfully",
+  });
+}
+
 export {
   createProject,
   updateProject,
@@ -113,4 +165,6 @@ export {
   getAllProjects,
   getProjectDetails,
   applyProject,
+  acceptProposal,
+  markProjectComplete,
 };

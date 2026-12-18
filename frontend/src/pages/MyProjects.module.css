@@ -1,5 +1,5 @@
 .page {
-    min-height: 100vh;
+    /* min-height: 100vh; */
     background: #faf9fd;
     font-family: Inter, sans-serif;
     color: #171421;
@@ -360,6 +360,22 @@
 
 .viewApplicantsBtn span:last-child {
     font-size: 17px;
+}
+
+.acceptedApplicantContainer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.markCompleteButton {
+    height: 30px;
+    padding: 0px 15px;
+    background-color: #6028d7;
+    color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
 }
 
 .hiredText {
